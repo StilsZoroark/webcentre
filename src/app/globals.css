@@ -1,26 +1,88 @@
+/* =============================================================================
+   GLOBAL STYLES & DESIGN TOKENS
+   =============================================================================
+   This is where we define our COLOR PALETTE and base styles.
+   
+   HOW THEMING WORKS:
+   We define CSS variables (--primary, --secondary, etc.) in :root.
+   Then Tailwind picks them up via @theme, so you can write:
+     bg-primary, text-secondary, border-accent, etc.
+   
+   TO CHANGE COLORS FOR A NEW CLIENT:
+   Just change the hex values below. Everything updates — buttons, headers,
+   links, hover states — because components use the variable names (bg-primary),
+   not hard-coded colors (bg-blue-500).
+   
+   CURRENT PALETTE: Industrial / Aluminium
+   - Primary: Deep steel blue (trust, professionalism)
+   - Secondary: Warm amber/orange (CTA, energy, action)
+   - Accent: Teal (supporting highlights)
+   ============================================================================= */
+
 @import "tailwindcss";
 
+/* ---------- LIGHT MODE COLORS (Metalloys Recycling Limited Palette) ---------- */
 :root {
+  /* Core */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;        /* Deep Smelter Slate */
+
+  /* MRL Molten Metal Brand Tokens */
+  --primary: #c83200;          /* Molten Copper Red-Orange */
+  --primary-dark: #a12800;     /* Burnished Bronze / Smelter */
+  --primary-light: #fff2ed;    /* Warm Foundry tint for cards & badges */
+
+  --secondary: #fe4000;        /* MRL Flame Orange — high-energy CTAs */
+  --secondary-dark: #d63600;   /* Deep Orange hover state */
+
+  --accent: #2563eb;           /* Electric Industrial Blue */
 }
 
+/* ---------- DARK MODE COLORS ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #090d16;
+    --foreground: #f1f5f9;
+
+    --primary: #fb6a3b;
+    --primary-dark: #ea580c;
+    --primary-light: #1e130f;
+
+    --secondary: #fe4000;
+    --secondary-dark: #ea3600;
+
+    --accent: #38bdf8;
+  }
+}
+
+/* ---------- REGISTER COLORS WITH TAILWIND ---------- */
+/* This makes our CSS variables available as Tailwind classes:
+   bg-primary, text-secondary, border-accent, etc. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-dark: var(--secondary-dark);
+
+  --color-accent: var(--accent);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ---------- BASE STYLES ---------- */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+/* Smooth scrolling when clicking anchor links */
+html {
+  scroll-behavior: smooth;
 }
