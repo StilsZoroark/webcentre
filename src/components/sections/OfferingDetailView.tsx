@@ -10,6 +10,7 @@
 // =============================================================================
 
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -50,21 +51,36 @@ export function OfferingDetailView({
         </nav>
 
         {/* ---- HERO / TITLE SECTION ---- */}
-        <div className="max-w-4xl">
-          {item.badge && (
-            <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-              <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-              {item.badge}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className={item.imageUrl ? "lg:col-span-7" : "lg:col-span-12"}>
+            {item.badge && (
+              <div className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="h-2 w-2 rounded-full bg-secondary" />
+                {item.badge}
+              </div>
+            )}
+
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              {item.title}
+            </h1>
+
+            <p className="mt-6 text-lg leading-relaxed text-foreground/70">
+              {item.summary}
+            </p>
+          </div>
+
+          {item.imageUrl && (
+            <div className="lg:col-span-5 relative h-64 sm:h-80 w-full overflow-hidden rounded-2xl border border-foreground/10 shadow-lg bg-surface">
+              <Image
+                src={item.imageUrl}
+                alt={item.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                priority
+              />
             </div>
           )}
-
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            {item.title}
-          </h1>
-
-          <p className="mt-6 text-lg leading-relaxed text-foreground/70">
-            {item.summary}
-          </p>
         </div>
 
         {/* ---- MAIN 2-COLUMN TECHNICAL GRID ---- */}

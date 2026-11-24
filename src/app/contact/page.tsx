@@ -30,8 +30,8 @@ export default function ContactPage() {
       <Container>
         {/* Page Header */}
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-            <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+            <span className="h-2 w-2 rounded-full bg-secondary" />
             Corporate Headquarters & Processing Yard
           </div>
 

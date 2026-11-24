@@ -68,6 +68,7 @@ export type OfferingCategory = {
   title: string;
   slug: string;
   description?: string;
+  imageUrl?: string;
 };
 
 /** Configuration for either the Products or Services catalog */
@@ -75,6 +76,9 @@ export type OfferingSectionConfig = {
   label: string;       // "Products", "Services & Capabilities", "Solutions"
   basePath: string;    // "/products" or "/services"
   ctaText: string;     // "View Products", "Explore Capabilities"
+  badge?: string;      // Custom section badge (e.g. "Alloy & Ingot Supply")
+  headline?: string;   // Custom section heading
+  description?: string;// Custom section summary text
   categories: OfferingCategory[];
 };
 
@@ -90,6 +94,7 @@ export type SiteConfig = {
   // --- IDENTITY ---
   companyName: string;
   companyShortName: string; // For mobile / logo text
+  logoUrl?: string; // Path to brand logo image
   tagline: string;
   description: string; // Used in SEO meta description
   foundedYear: number;

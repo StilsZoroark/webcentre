@@ -58,8 +58,9 @@ export function Button({
 }: ButtonProps) {
   const combinedClasses = cn(
     // Base styles that ALL buttons share
-    "inline-flex items-center justify-center rounded-lg font-semibold",
-    "transition-all duration-200 ease-in-out", // Smooth hover animation
+    "inline-flex items-center justify-center rounded-lg font-semibold cursor-pointer",
+    "transition-all duration-150 ease-in-out", // Smooth hover animation
+    "active:scale-[0.98] active:translate-y-0.5", // Tactile physical press inward
     "focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2",
     // ↑ Accessibility: visible focus ring for keyboard users
     variantStyles[variant],

@@ -36,8 +36,8 @@ export default function AboutPage() {
         {/* ---- 1. HERO STORY SECTION ---- */}
         <ScrollReveal direction="up">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-              <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+              <span className="h-2 w-2 rounded-full bg-secondary" />
               Our Manufacturing Heritage
             </div>
 
@@ -246,7 +246,7 @@ export default function AboutPage() {
         <ScrollReveal direction="up">
           <div className="mt-20 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary via-primary-dark to-primary p-8 text-white sm:p-12">
             <div className="max-w-3xl">
-              <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-white/90">
                 Global Footprint
               </span>
               <h3 className="mt-3 text-2xl font-bold sm:text-3xl">
@@ -258,15 +258,20 @@ export default function AboutPage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <Button href="/quote" variant="secondary" size="md">
+                <Button
+                  href="/quote"
+                  size="md"
+                  className="bg-neutral-950 text-white border border-white/20 shadow-xl shadow-black/40 hover:bg-black hover:border-white/35 hover:shadow-2xl hover:shadow-black/60 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
+                >
                   Request an Export Quotation
                 </Button>
-                <Link
+                <Button
                   href="/infrastructure"
-                  className="inline-flex items-center justify-center rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                  size="md"
+                  className="bg-neutral-950/80 text-white border border-white/25 shadow-xl shadow-black/30 hover:bg-neutral-950 hover:border-white/40 hover:shadow-2xl hover:shadow-black/50 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
                 >
                   View Plant Machinery &rarr;
-                </Link>
+                </Button>
               </div>
             </div>
           </div>

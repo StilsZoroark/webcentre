@@ -15,6 +15,7 @@
 
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { OfferingsGrid } from "@/components/sections/OfferingsGrid";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { siteConfig } from "@/lib/siteConfig";
@@ -50,7 +51,7 @@ export default function Home() {
           {/* "relative" so content sits above the decorative circles (which are absolute) */}
           <div className="mx-auto max-w-3xl text-center">
             {/* Badge / Tagline chip */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-white/90">
+            <div className="mb-6 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-white/90">
               <span className="h-2 w-2 rounded-full bg-secondary" />
               ISO 9001:2015 Certified Secondary Non-Ferrous Recycler
             </div>
@@ -58,7 +59,7 @@ export default function Home() {
             {/* MAIN HEADLINE */}
             <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Pioneering{" "}
-              <span className="text-secondary">Circular Metallurgy</span>{" "}
+              <span className="text-black">Circular Metallurgy</span>{" "}
               & Secondary Alloys
             </h1>
 
@@ -70,30 +71,37 @@ export default function Home() {
 
             {/* CTA BUTTONS */}
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href="/quote" variant="secondary" size="lg">
-                Request an Ingot Quote
+              <Button
+                href="/quote"
+                size="lg"
+                className="bg-neutral-950 text-white border border-white/20 shadow-xl shadow-black/40 hover:bg-black hover:border-white/35 hover:shadow-2xl hover:shadow-black/60 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
+              >
+                Request a Quote
               </Button>
               <Button
                 href="/services"
-                variant="outline"
                 size="lg"
-                className="border-white/30 text-white hover:bg-white/10 hover:text-white"
+                className="bg-neutral-950/80 text-white border border-white/25 shadow-xl shadow-black/30 hover:bg-neutral-950 hover:border-white/40 hover:shadow-2xl hover:shadow-black/50 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
               >
-                Offer Scrap Consignment
+                Our Capabilities
               </Button>
             </div>
 
             {/* TRUST STATS — Numbers that build credibility */}
             <div className="mx-auto mt-16 grid max-w-xl grid-cols-2 gap-8 sm:grid-cols-4">
               {[
-                { value: `${yearsInBusiness}+`, label: "Years Heritage" },
-                { value: "30,000 MT", label: "Annual Output" },
-                { value: "50,000+", label: "Sq.Ft Yard Area" },
-                { value: "55 km", label: "To JNPT Port" },
+                { target: yearsInBusiness, suffix: "+", label: "Years Heritage" },
+                { target: 30000, suffix: " MT", label: "Annual Output" },
+                { target: 50000, suffix: "+", label: "Sq.Ft Yard Area" },
+                { target: 55, suffix: " km", label: "To JNPT Port" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
-                  <div className="text-2xl font-bold text-white sm:text-3xl">
-                    {stat.value}
+                  <div className="text-2xl font-bold text-white sm:text-3xl tabular-nums tracking-tight">
+                    <AnimatedCounter
+                      target={stat.target}
+                      suffix={stat.suffix}
+                      durationMs={1800}
+                    />
                   </div>
                   <div className="mt-1 text-sm text-white/60">{stat.label}</div>
                 </div>

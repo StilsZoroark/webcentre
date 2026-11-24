@@ -11,6 +11,7 @@ export const siteConfig: SiteConfig = {
   // --- IDENTITY ---
   companyName: "Metalloys Recycling Limited",
   companyShortName: "MRL",
+  logoUrl: "/images/mrl-logo.png",
   tagline: "Pioneering Circular Metallurgy & Secondary Non-Ferrous Alloys",
   description:
     "Established in 1987, Metalloys Recycling Limited (MRL) is a leading Indian processor of secondary raw materials and manufacturer of high-purity copper, brass, zinc, and aluminium alloys. ISO 9001:2015 certified with in-house OES spectrometer verification.",
@@ -30,26 +31,34 @@ export const siteConfig: SiteConfig = {
       label: "Alloys & Ingots",
       basePath: "/products",
       ctaText: "View Alloy Catalog",
+      badge: "Alloy & Ingot Supply",
+      headline: "Engineered Secondary Alloys & Foundry Ingots",
+      description:
+        "High-purity secondary copper wire bars, precision brass, ZAMAK zinc, and automotive ADC12 aluminium ingots manufactured to strict ASTM and EN tolerances with certified OES spectrometer melt assay reports.",
       categories: [
         {
           title: "Copper Wire Bars & Ingots",
           slug: "copper-alloys",
           description: "High-purity 99.9% electrolytic grade copper bars and remelted ingots",
+          imageUrl: "/images/products/copper-alloys.jpg",
         },
         {
           title: "Brass Foundry Ingots",
           slug: "brass-ingots",
           description: "Precision CB491K, CuZn39Pb3, and lead-free brass alloys for valves and plumbing",
+          imageUrl: "/images/products/brass-ingots.jpg",
         },
         {
           title: "Zinc Die-Casting Alloys",
           slug: "zinc-alloys",
           description: "ZAMAK 3 and ZAMAK 5 ASTM B240 pressure die-casting ingots",
+          imageUrl: "/images/products/zinc-alloys.jpg",
         },
         {
           title: "Aluminium Foundry Ingots",
           slug: "aluminium-alloys",
           description: "ADC12, LM6, and AlSi10Mg automotive-grade secondary recycled ingots",
+          imageUrl: "/images/products/aluminium-alloys.jpg",
         },
       ],
     },
@@ -57,6 +66,10 @@ export const siteConfig: SiteConfig = {
       label: "Scrap Procurement",
       basePath: "/services",
       ctaText: "Scrap We Import",
+      badge: "Scrap Procurement & Processing",
+      headline: "Global Non-Ferrous Scrap Sourcing & Inward Consignments",
+      description:
+        "Direct containerized purchasing of segregated ISRI-grade non-ferrous scrap (Zorba, aluminium sheet, shredded stainless, and copper scrap) from international recyclers and yards, processed at our 50,000+ sq.ft Saravali facility.",
       categories: [
         {
           title: "Zorba & Mixed Non-Ferrous",

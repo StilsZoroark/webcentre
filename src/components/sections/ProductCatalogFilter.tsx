@@ -19,6 +19,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { OfferingDetail } from "@/types/offering";
@@ -152,8 +153,19 @@ export function ProductCatalogFilter({ products }: ProductCatalogFilterProps) {
               <Card
                 key={product.slug}
                 hover
-                className="flex flex-col justify-between overflow-hidden border-foreground/10 bg-surface transition-shadow"
+                className="group flex flex-col justify-between overflow-hidden border-foreground/10 bg-surface transition-shadow"
               >
+                {product.imageUrl && (
+                  <div className="relative h-52 w-full overflow-hidden bg-foreground/5 border-b border-foreground/10">
+                    <Image
+                      src={product.imageUrl}
+                      alt={product.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                  </div>
+                )}
                 <div className="p-6 sm:p-8">
                   {/* Category & Badge */}
                   <div className="flex flex-wrap items-center justify-between gap-2">

@@ -39,8 +39,8 @@ export default function InfrastructurePage() {
       <Container>
         {/* ---- PAGE HEADER ---- */}
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-            <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+            <span className="h-2 w-2 rounded-full bg-secondary" />
             Yard & Foundry Capabilities
           </div>
 
@@ -143,7 +143,7 @@ export default function InfrastructurePage() {
         {/* ---- FACTORY AUDIT CALLOUT BOX ---- */}
         <div className="mt-20 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary via-primary-dark to-primary p-8 text-white sm:p-12">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-white/90">
               International Procurement Protocol
             </span>
             <h3 className="mt-3 text-2xl font-bold sm:text-3xl">

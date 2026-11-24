@@ -43,6 +43,7 @@ export type OfferingDetail = {
   category: string;
   summary: string;
   badge?: string;
+  imageUrl?: string; // High-resolution real industrial photograph
 
   // Technical Domain Data (Crucial for foreign procurement engineers)
   specifications: TechnicalSpec[];

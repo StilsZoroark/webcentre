@@ -18,6 +18,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/siteConfig";
 import { getNavigation } from "@/lib/nav";
@@ -43,10 +44,21 @@ export function Header() {
       <Container>
         <div className="flex h-16 items-center justify-between lg:h-20">
           {/* ---- LOGO / COMPANY NAME ---- */}
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-xl font-bold tracking-tight text-foreground lg:text-2xl">
-              {siteConfig.companyShortName}
-            </span>
+          <Link href="/" className="flex items-center gap-2 py-1" aria-label={siteConfig.companyName}>
+            {siteConfig.logoUrl ? (
+              <Image
+                src={siteConfig.logoUrl}
+                alt={siteConfig.companyName}
+                width={200}
+                height={48}
+                className="h-9 w-auto sm:h-11 object-contain"
+                priority
+              />
+            ) : (
+              <span className="text-xl font-bold tracking-tight text-foreground lg:text-2xl">
+                {siteConfig.companyShortName}
+              </span>
+            )}
           </Link>
 
           {/* ---- DESKTOP NAVIGATION (hidden on mobile) ---- */}
@@ -56,7 +68,7 @@ export function Header() {
                 <div key={item.label} className="group relative">
                   <button
                     type="button"
-                    className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
+                    className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-primary/5 hover:text-primary group-hover:text-primary"
                   >
                     {item.label}
                     <svg className="h-4 w-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -69,7 +81,7 @@ export function Header() {
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block rounded-lg px-4 py-2.5 text-sm text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
+                          className="block rounded-lg px-4 py-2.5 text-sm text-foreground/75 transition-colors hover:bg-primary/5 hover:text-primary"
                         >
                           {child.label}
                         </Link>
@@ -81,7 +93,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href!}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-primary/5 hover:text-primary"
                 >
                   {item.label}
                 </Link>
@@ -147,7 +159,7 @@ export function Header() {
                           <Link
                             key={child.href}
                             href={child.href}
-                            className="rounded-lg px-4 py-2.5 text-sm font-medium text-foreground/80 hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 transition-colors"
+                            className="rounded-lg px-4 py-2.5 text-sm font-medium text-foreground/80 hover:bg-primary/5 hover:text-primary active:bg-primary/10 transition-colors"
                             onClick={closeMobileMenu}
                           >
                             {child.label}
@@ -159,7 +171,7 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href!}
-                      className="rounded-lg px-3 py-3 text-sm font-medium text-foreground/80 hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10 transition-colors"
+                      className="rounded-lg px-3 py-3 text-sm font-medium text-foreground/80 hover:bg-primary/5 hover:text-primary active:bg-primary/10 transition-colors"
                       onClick={closeMobileMenu}
                     >
                       {item.label}

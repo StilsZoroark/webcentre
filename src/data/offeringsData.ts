@@ -20,6 +20,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "Electrolytic Copper Wire Bars & Secondary Remelted Ingots",
     category: "Copper Metallurgy",
     badge: "99.9% Cu Minimum",
+    imageUrl: "/images/products/copper-alloys.jpg",
     summary:
       "Continuous cast high-conductivity copper wire bars and secondary remelted ingots manufactured from segregated Berry and Birch copper scrap. Suitable for electrical conductors, busbars, and brass alloying.",
     specifications: [
@@ -52,6 +53,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "Precision Foundry Brass Ingots (CB491K & Leaded Alloys)",
     category: "Brass Metallurgy",
     badge: "Sanitaryware & Valve Grade",
+    imageUrl: "/images/products/brass-ingots.jpg",
     summary:
       "Homogenized secondary brass ingots formulated to tight European and American standards (EN 1982, ASTM B584). Ideal for high-pressure sanitary tapware, water meter bodies, and gas valve casting.",
     specifications: [
@@ -84,6 +86,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "High-Purity Zinc Die-Casting Alloy Ingots (ZAMAK 3 & ZAMAK 5)",
     category: "Zinc Metallurgy",
     badge: "ASTM B240 Certified",
+    imageUrl: "/images/products/zinc-alloys.jpg",
     summary:
       "Engineered Zamak die-casting alloys produced from purified secondary zinc scrap and primary virgin alloying additions. Delivers superior dimensional stability, high impact strength, and flawless chrome plating receptivity.",
     specifications: [
@@ -116,6 +119,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "Automotive-Grade Secondary Aluminium Foundry Ingots (ADC12 & LM6)",
     category: "Aluminium Metallurgy",
     badge: "Pressure & Gravity Die-Casting",
+    imageUrl: "/images/products/aluminium-alloys.jpg",
     summary:
       "Refined secondary aluminium alloy ingots produced in rotary and reverberatory furnaces with rotary degassing and ceramic foam filtration. Ensures low dross loss and exceptional pressure-tight integrity.",
     specifications: [
