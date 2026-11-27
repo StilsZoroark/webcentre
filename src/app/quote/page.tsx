@@ -112,41 +112,43 @@ export default function QuotePage() {
             </Card>
 
             {/* Official Business Identifiers Card */}
-            <Card className="p-6 bg-primary-light/30 border-primary/20">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
-                Export Registrations & Credentials
-              </h3>
+            {(siteConfig.cinNumber || siteConfig.msmeUan || siteConfig.iecCode || siteConfig.gstNumber) && (
+              <Card className="p-6 bg-primary-light/30 border-primary/20">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
+                  Export Registrations & Credentials
+                </h3>
 
-              <dl className="mt-4 flex flex-col gap-3 text-xs">
-                {siteConfig.cinNumber && (
-                  <div className="flex justify-between items-center border-b border-primary/10 pb-2">
-                    <dt className="text-foreground/60">Corporate CIN:</dt>
-                    <dd className="font-mono font-semibold text-foreground">{siteConfig.cinNumber}</dd>
-                  </div>
-                )}
+                <dl className="mt-4 flex flex-col gap-3 text-xs">
+                  {siteConfig.cinNumber && (
+                    <div className="flex justify-between items-center border-b border-primary/10 pb-2">
+                      <dt className="text-foreground/60">Corporate CIN:</dt>
+                      <dd className="font-mono font-semibold text-foreground">{siteConfig.cinNumber}</dd>
+                    </div>
+                  )}
 
-                {siteConfig.msmeUan && (
-                  <div className="flex justify-between items-center border-b border-primary/10 pb-2">
-                    <dt className="text-foreground/60">MSME Udyam:</dt>
-                    <dd className="font-mono font-semibold text-foreground">{siteConfig.msmeUan}</dd>
-                  </div>
-                )}
+                  {siteConfig.msmeUan && (
+                    <div className="flex justify-between items-center border-b border-primary/10 pb-2">
+                      <dt className="text-foreground/60">MSME Udyam:</dt>
+                      <dd className="font-mono font-semibold text-foreground">{siteConfig.msmeUan}</dd>
+                    </div>
+                  )}
 
-                {siteConfig.iecCode && (
-                  <div className="flex justify-between items-center border-b border-primary/10 pb-2">
-                    <dt className="text-foreground/60">Import Export Code (IEC):</dt>
-                    <dd className="font-mono font-semibold text-foreground">{siteConfig.iecCode}</dd>
-                  </div>
-                )}
+                  {siteConfig.iecCode && (
+                    <div className="flex justify-between items-center border-b border-primary/10 pb-2">
+                      <dt className="text-foreground/60">Import Export Code (IEC):</dt>
+                      <dd className="font-mono font-semibold text-foreground">{siteConfig.iecCode}</dd>
+                    </div>
+                  )}
 
-                {siteConfig.gstNumber && (
-                  <div className="flex justify-between items-center">
-                    <dt className="text-foreground/60">GST Identification:</dt>
-                    <dd className="font-mono font-semibold text-foreground">{siteConfig.gstNumber}</dd>
-                  </div>
-                )}
-              </dl>
-            </Card>
+                  {siteConfig.gstNumber && (
+                    <div className="flex justify-between items-center">
+                      <dt className="text-foreground/60">GST Identification:</dt>
+                      <dd className="font-mono font-semibold text-foreground">{siteConfig.gstNumber}</dd>
+                    </div>
+                  )}
+                </dl>
+              </Card>
+            )}
 
             {/* Port Logistics Callout */}
             <div className="rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm text-xs leading-relaxed text-foreground/70">

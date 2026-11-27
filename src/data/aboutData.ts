@@ -35,7 +35,7 @@ export const aboutData: AboutPageData = {
       title: "ISO 9001:2015 & German OES Spectrometer Lab",
       badge: "Technology Upgrade",
       description:
-        "Achieved ISO 9001:2015 certification (VPQS/91/023) and installed in-house German Optical Emission Spectrometers (OES) and portable XRF guns for instant chemical composition assay.",
+        "Achieved ISO 9001:2015 certification and installed in-house German Optical Emission Spectrometers (OES) and portable XRF guns for instant chemical composition assay.", // VPQS/91/023
     },
     {
       year: "Present",
@@ -68,7 +68,7 @@ export const aboutData: AboutPageData = {
   values: [
     {
       title: "Honest & Fair Business Ethics",
-      highlight: "37 Years of Financial Trust",
+      highlight: "39 Years of Financial Trust",
       icon: "audit",
       description:
         "We have built our reputation across Europe, the USA, and India on unblemished banking records, prompt Letter of Credit (LC at Sight) settlements, and reliable contractual execution.",

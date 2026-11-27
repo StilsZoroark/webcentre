@@ -147,13 +147,15 @@ export function Footer() {
             &copy; <CopyrightYear /> {siteConfig.companyName}. All rights reserved.
           </p>
 
-          {/* Business credentials — important for exporter credibility */}
-          <div className="flex flex-wrap items-center gap-4 text-xs text-foreground/40">
-            {siteConfig.cinNumber && <span>CIN: {siteConfig.cinNumber}</span>}
-            {siteConfig.msmeUan && <span>MSME: {siteConfig.msmeUan}</span>}
-            {siteConfig.iecCode && <span>IEC: {siteConfig.iecCode}</span>}
-            {siteConfig.gstNumber && <span>GST: {siteConfig.gstNumber}</span>}
-          </div>
+          {/* Business credentials — rendered conditionally if active */}
+          {(siteConfig.cinNumber || siteConfig.msmeUan || siteConfig.iecCode || siteConfig.gstNumber) && (
+            <div className="flex flex-wrap items-center gap-4 text-xs text-foreground/40">
+              {siteConfig.cinNumber && <span>CIN: {siteConfig.cinNumber}</span>}
+              {siteConfig.msmeUan && <span>MSME: {siteConfig.msmeUan}</span>}
+              {siteConfig.iecCode && <span>IEC: {siteConfig.iecCode}</span>}
+              {siteConfig.gstNumber && <span>GST: {siteConfig.gstNumber}</span>}
+            </div>
+          )}
         </div>
       </Container>
     </footer>

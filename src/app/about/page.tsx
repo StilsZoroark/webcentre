@@ -12,7 +12,6 @@
 // =============================================================================
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Card, CardTitle, CardDescription } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -23,12 +22,12 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata: Metadata = {
   title: "About Our Manufacturing & Export Heritage",
   description:
-    "Learn about our 25+ year journey from a single press in Rajkot to a 50,000 sq.ft export house supplying aluminium extrusions to 30+ countries worldwide.",
+    "Learn about our 39+ year journey from a single press in Rajkot to a 50,000 sq.ft export house supplying aluminium extrusions to 30+ countries worldwide.",
 };
 
 export default function AboutPage() {
   const { milestones, leadership, values, markets } = aboutData;
-  const years = siteConfig.yearsOfExperience ?? 25;
+  const years = siteConfig.yearsOfExperience ?? 39;
 
   return (
     <div className="py-12 lg:py-20 overflow-x-hidden">
@@ -46,7 +45,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="mt-6 text-lg leading-relaxed text-foreground/75">
-              Founded in the industrial heartland of Rajkot, Gujarat, {siteConfig.companyName} has grown
+              Right from our humble beginnings in 1987, {siteConfig.companyName} has grown
               from a regional extrusion workshop into an internationally recognized manufacturer-exporter.
               Today, our certified aluminium profiles and components power global infrastructure across 30+ countries.
             </p>
@@ -89,9 +88,8 @@ export default function AboutPage() {
 
                     {/* Timeline Card with Slide-in animation */}
                     <div
-                      className={`w-full pl-12 md:pl-0 md:w-1/2 ${
-                        isEven ? "md:pr-12 md:text-right" : "md:pl-12 md:ml-auto"
-                      }`}
+                      className={`w-full pl-12 md:pl-0 md:w-1/2 ${isEven ? "md:pr-12 md:text-right" : "md:pl-12 md:ml-auto"
+                        }`}
                     >
                       <ScrollReveal
                         direction={isEven ? "right" : "left"}

@@ -16,7 +16,7 @@ export const compliancePillars: CompliancePillar[] = [
   {
     title: "Quality Management System",
     code: "ISO 9001:2015",
-    description: "Quality management system certified under Certificate No. VPQS/91/023 dt. 01.01.2017 for non-ferrous metal recycling.",
+    description: "Quality management system certified for non-ferrous metal recycling.", // Certificate No. VPQS/91/023 dt. 01.01.2017
   },
   {
     title: "Environmental & Pollution Control",
@@ -41,12 +41,12 @@ export const certificationsData: CertificationRecord[] = [
     badge: "Core QMS",
     scopeSummary:
       "Processing, sorting, smelting, and supply of secondary raw materials, copper wire bars, brass ingots, zinc alloys, and aluminium foundry ingots.",
-    validityInfo: "Certificate No: VPQS/91/023 | Regular Surveillance Audited",
+    validityInfo: "ISO 9001:2015 Certified | Regular Surveillance Audited", // Certificate No: VPQS/91/023
   },
   {
     id: "msme-udyam",
     title: "Ministry of MSME Enterprise Registration",
-    standardCode: "Udyam: MH19B0011632",
+    standardCode: "Udyam Registered Enterprise", // MH19B0011632
     issuingBody: "Ministry of Micro, Small and Medium Enterprises, Govt. of India",
     category: "trade",
     badge: "Govt Registered",

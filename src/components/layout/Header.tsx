@@ -40,7 +40,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-foreground/10 bg-background/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/75 backdrop-blur-md shadow-lg shadow-black/20 supports-[backdrop-filter]:bg-neutral-950/70 transition-colors">
       <Container>
         <div className="flex h-16 items-center justify-between lg:h-20">
           {/* ---- LOGO / COMPANY NAME ---- */}
@@ -55,7 +55,7 @@ export function Header() {
                 priority
               />
             ) : (
-              <span className="text-xl font-bold tracking-tight text-foreground lg:text-2xl">
+              <span className="text-xl font-bold tracking-tight text-white lg:text-2xl">
                 {siteConfig.companyShortName}
               </span>
             )}
@@ -68,20 +68,20 @@ export function Header() {
                 <div key={item.label} className="group relative">
                   <button
                     type="button"
-                    className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-primary/5 hover:text-primary group-hover:text-primary"
+                    className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-primary group-hover:text-primary"
                   >
                     {item.label}
                     <svg className="h-4 w-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-                    <div className="w-56 rounded-xl border border-foreground/10 bg-background p-2 shadow-xl">
+                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                    <div className="w-64 rounded-xl border border-white/15 bg-neutral-950/75 backdrop-blur-md p-2 shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/5">
                       {item.children!.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block rounded-lg px-4 py-2.5 text-sm text-foreground/75 transition-colors hover:bg-primary/5 hover:text-primary"
+                          className="block rounded-lg px-4 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-primary"
                         >
                           {child.label}
                         </Link>
@@ -93,7 +93,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href!}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-primary/5 hover:text-primary"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-primary"
                 >
                   {item.label}
                 </Link>
@@ -102,7 +102,7 @@ export function Header() {
 
             <Link
               href="/quote"
-              className="ml-4 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:shadow-md"
+              className="ml-4 rounded-lg bg-gradient-to-b from-[#a12a00] via-[#851e00] to-[#611200] border border-white/20 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-[#b83300] hover:via-[#992500] hover:to-[#731700] hover:border-white/35 hover:shadow-lg active:scale-[0.98]"
             >
               Get a Quote
             </Link>
@@ -111,7 +111,7 @@ export function Header() {
           {/* ---- MOBILE NAVIGATION: NATIVE HTML5 DETAILS TOGGLE (ZERO JS FREEZE) ---- */}
           <details className="group lg:hidden">
             <summary
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-foreground/80 hover:bg-foreground/5 active:scale-95 transition-all list-none [&::-webkit-details-marker]:hidden select-none touch-manipulation"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-white/90 hover:bg-white/10 active:scale-95 transition-all list-none [&::-webkit-details-marker]:hidden select-none touch-manipulation"
               aria-label="Toggle navigation menu"
             >
               {/* Hamburger Icon: visible by default, hidden when details is open */}
@@ -135,11 +135,11 @@ export function Header() {
             </summary>
 
             {/* Mobile Menu Dropdown Drawer */}
-            <div className="fixed inset-x-0 top-16 border-b border-foreground/10 bg-background/98 backdrop-blur-md px-4 py-4 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto z-50">
+            <div className="fixed inset-x-0 top-16 border-b border-white/15 bg-neutral-950/80 backdrop-blur-md px-4 py-4 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto z-50">
               <div className="mx-auto max-w-lg flex flex-col gap-1 pb-6">
                 {navItems.map((item) =>
                   hasChildren(item) ? (
-                    <div key={item.label} className="flex flex-col border-b border-foreground/5 py-2">
+                    <div key={item.label} className="flex flex-col border-b border-white/5 py-2">
                       <div className="flex items-center justify-between px-3 py-1">
                         <span className="text-xs font-bold uppercase tracking-wider text-primary">
                           {item.label}
@@ -159,7 +159,7 @@ export function Header() {
                           <Link
                             key={child.href}
                             href={child.href}
-                            className="rounded-lg px-4 py-2.5 text-sm font-medium text-foreground/80 hover:bg-primary/5 hover:text-primary active:bg-primary/10 transition-colors"
+                            className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-primary active:bg-white/15 transition-colors"
                             onClick={closeMobileMenu}
                           >
                             {child.label}
@@ -171,7 +171,7 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href!}
-                      className="rounded-lg px-3 py-3 text-sm font-medium text-foreground/80 hover:bg-primary/5 hover:text-primary active:bg-primary/10 transition-colors"
+                      className="rounded-lg px-3 py-3 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-primary active:bg-white/15 transition-colors"
                       onClick={closeMobileMenu}
                     >
                       {item.label}
@@ -179,10 +179,10 @@ export function Header() {
                   ),
                 )}
 
-                <div className="mt-3 pt-3 border-t border-foreground/10">
+                <div className="mt-3 pt-3 border-t border-white/10">
                   <Link
                     href="/quote"
-                    className="flex w-full items-center justify-center rounded-lg bg-primary py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-primary-dark active:scale-[0.98] transition-all"
+                    className="flex w-full items-center justify-center rounded-lg bg-gradient-to-b from-[#a12a00] via-[#851e00] to-[#611200] border border-white/20 py-3 text-center text-sm font-semibold text-white shadow-sm hover:from-[#b83300] hover:via-[#992500] hover:to-[#731700] active:scale-[0.98] transition-all"
                     onClick={closeMobileMenu}
                   >
                     Get an Export Quote

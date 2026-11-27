@@ -16,6 +16,7 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { HeroBackgroundEffect } from "@/components/ui/HeroBackgroundEffect";
 import { OfferingsGrid } from "@/components/sections/OfferingsGrid";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { siteConfig } from "@/lib/siteConfig";
@@ -28,7 +29,7 @@ export default function Home() {
       {/* ════════════════════════════════════════════════════════════════════
           HERO SECTION
           ════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-primary py-20 sm:py-28 lg:py-36">
+      <section className="relative overflow-hidden bg-[#2b0700] pt-20 sm:pt-28 lg:pt-36 pb-28 sm:pb-36 lg:pb-44">
         {/* 
           GRADIENT BACKGROUND:
           bg-gradient-to-br     → gradient goes from top-left to bottom-right
@@ -41,19 +42,22 @@ export default function Home() {
           lg:py-36              → 9rem on desktop
         */}
 
-        {/* Decorative background pattern — subtle geometric shapes */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-white/20" />
-          <div className="absolute -bottom-32 -left-32 h-[500px] w-[500px] rounded-full bg-white/10" />
-        </div>
+        {/* Dynamic Molten Bloom & Atmospheric Effect */}
+        <HeroBackgroundEffect />
 
         <Container className="relative">
-          {/* "relative" so content sits above the decorative circles (which are absolute) */}
+          {/* "relative" so content sits above the decorative background */}
           <div className="mx-auto max-w-3xl text-center">
             {/* Badge / Tagline chip */}
-            <div className="mb-6 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-white/90">
-              <span className="h-2 w-2 rounded-full bg-secondary" />
-              ISO 9001:2015 Certified Secondary Non-Ferrous Recycler
+            <div className="mb-6 inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-white/90">
+              <span className="font-bold uppercase tracking-wider text-white">
+                {siteConfig.companyName}
+              </span>
+              <span className="text-white/40">•</span>
+              <span className="inline-flex items-center gap-1.5 text-white/80">
+                <span className="h-2 w-2 rounded-full bg-secondary" />
+                Est. {siteConfig.foundedYear} | ISO 9001:2015
+              </span>
             </div>
 
             {/* MAIN HEADLINE */}
@@ -74,14 +78,14 @@ export default function Home() {
               <Button
                 href="/quote"
                 size="lg"
-                className="bg-neutral-950 text-white border border-white/20 shadow-xl shadow-black/40 hover:bg-black hover:border-white/35 hover:shadow-2xl hover:shadow-black/60 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
+                className="bg-gradient-to-b from-[#a12a00] via-[#851e00] to-[#611200] text-white border border-white/25 shadow-xl shadow-black/40 hover:from-[#b83300] hover:via-[#992500] hover:to-[#731700] hover:border-white/40 hover:shadow-2xl hover:shadow-black/60 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
               >
                 Request a Quote
               </Button>
               <Button
                 href="/services"
                 size="lg"
-                className="bg-neutral-950/80 text-white border border-white/25 shadow-xl shadow-black/30 hover:bg-neutral-950 hover:border-white/40 hover:shadow-2xl hover:shadow-black/50 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
+                className="bg-gradient-to-b from-[#7a1c00]/95 via-[#5c1200]/95 to-[#420a00]/95 text-white border border-white/20 shadow-xl shadow-black/35 hover:from-[#942400] hover:via-[#731700] hover:to-[#540e00] hover:border-white/35 hover:shadow-2xl hover:shadow-black/55 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
               >
                 Our Capabilities
               </Button>
@@ -107,36 +111,21 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            {/*
-              The stats array ↑ is a common React pattern:
-              Define data as an array of objects, then .map() to render each one.
-              
-              Java equivalent:
-              List<Stat> stats = List.of(new Stat("25+", "Years"), ...);
-              stats.forEach(stat -> renderStat(stat));
-            */}
-          </div>
-        </Container>
-      </section>
 
-      {/* ════════════════════════════════════════════════════════════════════
-          CERTIFICATIONS BAR — Quick trust strip below hero
-          ════════════════════════════════════════════════════════════════════ */}
-      <section className="border-b border-foreground/10 bg-primary-light py-6">
-        <Container>
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-            {siteConfig.certifications.map((cert) => (
-              <div
-                key={cert.name}
-                className="flex items-center gap-2 text-sm font-medium text-foreground/70"
-              >
-                {/* Checkmark icon */}
-                <svg className="h-5 w-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                {cert.name}
-              </div>
-            ))}
+            {/* CERTIFICATIONS TRUST ROW (Transparent & seamlessly integrated into hero) */}
+            <div className="mx-auto mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-8 border-t border-white/15 text-xs sm:text-sm text-white/80">
+              {siteConfig.certifications.map((cert) => (
+                <div
+                  key={cert.name}
+                  className="flex items-center gap-2 font-medium"
+                >
+                  <svg className="h-4 w-4 text-secondary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{cert.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

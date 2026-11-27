@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
   description:
     "Established in 1987, Metalloys Recycling Limited (MRL) is a leading Indian processor of secondary raw materials and manufacturer of high-purity copper, brass, zinc, and aluminium alloys. ISO 9001:2015 certified with in-house OES spectrometer verification.",
   foundedYear: 1987,
-  yearsOfExperience: 37,
+  yearsOfExperience: 39,
 
   // --- URLS ---
   baseUrl: "https://www.metalloysrecycling.com",
@@ -117,11 +117,11 @@ export const siteConfig: SiteConfig = {
   certifications: [
     {
       name: "ISO 9001:2015",
-      description: "Quality Management System Certified (Certificate No. VPQS/91/023)",
+      description: "Quality Management System Certified", // Certificate No. VPQS/91/023
     },
     {
       name: "Ministry of MSME",
-      description: "Registered Enterprise Udyam Registration (UAN: MH19B0011632)",
+      description: "Registered Enterprise Udyam Registration", // UAN: MH19B0011632
     },
     {
       name: "MPCB Green Consent",
@@ -169,8 +169,10 @@ export const siteConfig: SiteConfig = {
   ],
 
   // --- REGULATORY & LOGISTICS CREDENTIALS ---
-  cinNumber: "U15205MH1987PLC043227",
-  msmeUan: "MH19B0011632",
-  iecCode: "0388045612",
-  gstNumber: "27AABCM1987P1ZQ",
+  // Temporarily commented out for prototype video recording and client presentation
+  // to avoid displaying official corporate registration IDs publicly.
+  // cinNumber: "U15205MH1987PLC043227",
+  // msmeUan: "MH19B0011632",
+  // iecCode: "0388045612",
+  // gstNumber: "27AABCM1987P1ZQ",
 };
