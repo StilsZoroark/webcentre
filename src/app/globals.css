@@ -21,37 +21,187 @@
 
 @import "tailwindcss";
 
-/* ---------- LIGHT MODE COLORS (Metalloys Recycling Limited Palette) ---------- */
-:root {
-  /* Core */
+/* =============================================================================
+   THEME PRESETS (Dynamic Token Engine)
+   =============================================================================
+   Supports 4 industrial palettes:
+     1. molten   - Flame Orange & Molten Copper (Foundry, Metallurgy, Scrap)
+     2. sapphire - Deep Navy & Electric Sky (Aerospace, 5-Axis CNC, Robotics)
+     3. emerald  - Deep Pine & Mint (Sustainability, Clean Tech, Polymers)
+     4. obsidian - Platinum & Burnished Gold (High-Precision Tool & Die, Auto)
+   ============================================================================= */
+
+/* ---------- 1. MOLTEN THEME (Default) ---------- */
+:root,
+[data-theme="molten"] {
   --background: #ffffff;
-  --foreground: #0f172a;        /* Deep Smelter Slate */
+  --foreground: #0f172a;
 
-  /* MRL Molten Metal Brand Tokens */
-  --primary: #c83200;          /* Molten Copper Red-Orange */
-  --primary-dark: #a12800;     /* Burnished Bronze / Smelter */
-  --primary-light: #fff2ed;    /* Warm Foundry tint for cards & badges */
+  --primary: #c83200;
+  --primary-dark: #a12800;
+  --primary-light: #fff2ed;
 
-  --secondary: #fe4000;        /* MRL Flame Orange — high-energy CTAs */
-  --secondary-dark: #d63600;   /* Deep Orange hover state */
+  --secondary: #fe4000;
+  --secondary-dark: #d63600;
+  --accent: #2563eb;
 
-  --accent: #2563eb;           /* Electric Industrial Blue */
+  /* Hero Bloom Gradient Stops */
+  --hero-glow-core: #ff5e1a;
+  --hero-glow-mid: #c83200;
+  --hero-glow-deep: #7e1b00;
+  --hero-glow-edge: #2b0700;
+  --hero-bloom-color: rgba(253, 186, 116, 0.18);
+  --hero-vignette: rgba(20, 4, 1, 0.4);
+
+  /* Hero CTA Gradients (Darker than background with subtle tactile gradient) */
+  --hero-cta-primary-from: #8f2000;
+  --hero-cta-primary-via: #731600;
+  --hero-cta-primary-to: #540d00;
+  --hero-cta-primary-hover-from: #a62800;
+  --hero-cta-primary-hover-via: #851b00;
+  --hero-cta-primary-hover-to: #661200;
+
+  --hero-cta-secondary-from: rgba(74, 14, 0, 0.95);
+  --hero-cta-secondary-via: rgba(51, 8, 0, 0.95);
+  --hero-cta-secondary-to: rgba(36, 4, 0, 0.95);
+  --hero-cta-secondary-hover-from: rgba(92, 19, 0, 0.95);
+  --hero-cta-secondary-hover-via: rgba(66, 11, 0, 0.95);
+  --hero-cta-secondary-hover-to: rgba(48, 6, 0, 0.95);
 }
 
-/* ---------- DARK MODE COLORS ---------- */
+/* ---------- 2. SAPPHIRE THEME (Precision Aerospace & CNC) ---------- */
+[data-theme="sapphire"] {
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --primary-light: #f0f9ff;
+
+  --secondary: #38bdf8;
+  --secondary-dark: #0ea5e9;
+  --accent: #f59e0b;
+
+  --hero-glow-core: #38bdf8;
+  --hero-glow-mid: #0284c7;
+  --hero-glow-deep: #075985;
+  --hero-glow-edge: #031926;
+  --hero-bloom-color: rgba(186, 230, 253, 0.20);
+  --hero-vignette: rgba(2, 16, 36, 0.5);
+
+  /* Deep Midnight Sapphire (Substantially darker than luminous cyan background) */
+  --hero-cta-primary-from: #073656;
+  --hero-cta-primary-via: #05263d;
+  --hero-cta-primary-to: #031726;
+  --hero-cta-primary-hover-from: #0b4973;
+  --hero-cta-primary-hover-via: #073656;
+  --hero-cta-primary-hover-to: #05263d;
+
+  --hero-cta-secondary-from: rgba(4, 25, 41, 0.95);
+  --hero-cta-secondary-via: rgba(2, 17, 28, 0.95);
+  --hero-cta-secondary-to: rgba(1, 10, 18, 0.95);
+  --hero-cta-secondary-hover-from: rgba(8, 38, 61, 0.95);
+  --hero-cta-secondary-hover-via: rgba(4, 25, 41, 0.95);
+  --hero-cta-secondary-hover-to: rgba(2, 17, 28, 0.95);
+}
+
+/* ---------- 3. EMERALD THEME (Industrial Clean Tech & Sustainability) ---------- */
+[data-theme="emerald"] {
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  --primary: #059669;
+  --primary-dark: #047857;
+  --primary-light: #ecfdf5;
+
+  --secondary: #10b981;
+  --secondary-dark: #059669;
+  --accent: #f59e0b;
+
+  --hero-glow-core: #34d399;
+  --hero-glow-mid: #059669;
+  --hero-glow-deep: #064e3b;
+  --hero-glow-edge: #021a14;
+  --hero-bloom-color: rgba(167, 243, 208, 0.20);
+  --hero-vignette: rgba(2, 26, 20, 0.5);
+
+  /* Deep Dark Pine & Forest (Substantially darker than luminous mint background) */
+  --hero-cta-primary-from: #044432;
+  --hero-cta-primary-via: #023023;
+  --hero-cta-primary-to: #011e16;
+  --hero-cta-primary-hover-from: #065942;
+  --hero-cta-primary-hover-via: #044432;
+  --hero-cta-primary-hover-to: #023023;
+
+  --hero-cta-secondary-from: rgba(3, 38, 28, 0.95);
+  --hero-cta-secondary-via: rgba(2, 26, 19, 0.95);
+  --hero-cta-secondary-to: rgba(1, 15, 11, 0.95);
+  --hero-cta-secondary-hover-from: rgba(5, 51, 38, 0.95);
+  --hero-cta-secondary-hover-via: rgba(3, 38, 28, 0.95);
+  --hero-cta-secondary-hover-to: rgba(2, 26, 19, 0.95);
+}
+
+/* ---------- 4. OBSIDIAN THEME (Titanium & High-Precision Toolmaking) ---------- */
+[data-theme="obsidian"] {
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  --primary: #64748b;
+  --primary-dark: #475569;
+  --primary-light: #f1f5f9;
+
+  --secondary: #d97706;
+  --secondary-dark: #b45309;
+  --accent: #38bdf8;
+
+  --hero-glow-core: #94a3b8;
+  --hero-glow-mid: #475569;
+  --hero-glow-deep: #1e293b;
+  --hero-glow-edge: #090d16;
+  --hero-bloom-color: rgba(255, 255, 255, 0.14);
+  --hero-vignette: rgba(0, 0, 0, 0.6);
+
+  /* Deep Burnished Bronze & Onyx (Substantially darker than platinum background) */
+  --hero-cta-primary-from: #632a07;
+  --hero-cta-primary-via: #4a1d03;
+  --hero-cta-primary-to: #301100;
+  --hero-cta-primary-hover-from: #7c350a;
+  --hero-cta-primary-hover-via: #632a07;
+  --hero-cta-primary-hover-to: #4a1d03;
+
+  --hero-cta-secondary-from: rgba(26, 32, 44, 0.95);
+  --hero-cta-secondary-via: rgba(15, 20, 28, 0.95);
+  --hero-cta-secondary-to: rgba(7, 10, 15, 0.95);
+  --hero-cta-secondary-hover-from: rgba(41, 50, 68, 0.95);
+  --hero-cta-secondary-hover-via: rgba(26, 32, 44, 0.95);
+  --hero-cta-secondary-hover-to: rgba(15, 20, 28, 0.95);
+}
+
+/* ---------- DARK MODE ADJUSTMENTS ---------- */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root,
+  [data-theme="molten"] {
     --background: #090d16;
     --foreground: #f1f5f9;
-
-    --primary: #fb6a3b;
-    --primary-dark: #ea580c;
     --primary-light: #1e130f;
+  }
 
-    --secondary: #fe4000;
-    --secondary-dark: #ea3600;
+  [data-theme="sapphire"] {
+    --background: #060d17;
+    --foreground: #f1f5f9;
+    --primary-light: #082f49;
+  }
 
-    --accent: #38bdf8;
+  [data-theme="emerald"] {
+    --background: #040f0c;
+    --foreground: #f1f5f9;
+    --primary-light: #022c22;
+  }
+
+  [data-theme="obsidian"] {
+    --background: #090d16;
+    --foreground: #f1f5f9;
+    --primary-light: #1e293b;
   }
 }
 
@@ -73,6 +223,21 @@
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* ---------- DYNAMIC HERO BUTTON GRADIENT UTILITIES ---------- */
+.btn-hero-primary {
+  background-image: linear-gradient(180deg, var(--hero-cta-primary-from) 0%, var(--hero-cta-primary-via) 50%, var(--hero-cta-primary-to) 100%) !important;
+}
+.btn-hero-primary:hover {
+  background-image: linear-gradient(180deg, var(--hero-cta-primary-hover-from) 0%, var(--hero-cta-primary-hover-via) 50%, var(--hero-cta-primary-hover-to) 100%) !important;
+}
+
+.btn-hero-secondary {
+  background-image: linear-gradient(180deg, var(--hero-cta-secondary-from) 0%, var(--hero-cta-secondary-via) 50%, var(--hero-cta-secondary-to) 100%) !important;
+}
+.btn-hero-secondary:hover {
+  background-image: linear-gradient(180deg, var(--hero-cta-secondary-hover-from) 0%, var(--hero-cta-secondary-hover-via) 50%, var(--hero-cta-secondary-hover-to) 100%) !important;
 }
 
 /* ---------- BASE STYLES ---------- */

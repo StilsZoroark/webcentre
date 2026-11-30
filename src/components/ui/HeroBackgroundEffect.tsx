@@ -13,11 +13,22 @@ export function HeroBackgroundEffect() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* 1. Static Radial Core Gradient (Bright molten center, darkening outward) */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,_#ff5e1a_0%,_#c83200_30%,_#7e1b00_65%,_#2b0700_100%)]" />
+      {/* 1. Dynamic Radial Core Gradient (Reads active theme stops) */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 35%, var(--hero-glow-core) 0%, var(--hero-glow-mid) 30%, var(--hero-glow-deep) 65%, var(--hero-glow-edge) 100%)",
+        }}
+      />
 
-      {/* 2. Soft Static Hearth Bloom (Gentle luminous diffuse highlight behind headline) */}
-      <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[750px] rounded-full bg-amber-300/18 blur-[110px]" />
+      {/* 2. Soft Dynamic Hearth Bloom Highlight */}
+      <div
+        className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[750px] rounded-full blur-[110px]"
+        style={{
+          backgroundColor: "var(--hero-bloom-color)",
+        }}
+      />
 
       {/* 3. Technical Blueprint Micro-Grid Matrix (Crisp Engineering Depth) */}
       <div
@@ -30,9 +41,15 @@ export function HeroBackgroundEffect() {
       />
 
       {/* 4. Peripheral Cinematic Vignette (Subtle edge depth to focus center content) */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(20,4,1,0.4)_100%)]" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 45%, var(--hero-vignette) 100%)",
+        }}
+      />
 
-      {/* 5. Seamless Bottom Fade into the Dark/Black Section Below */}
+      {/* 5. Seamless Bottom Fade into Background */}
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-background/60 to-background" />
     </div>
   );

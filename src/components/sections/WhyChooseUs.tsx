@@ -73,7 +73,12 @@ function PillarIcon({ type }: { type: TrustPillar["icon"] }) {
 }
 
 export function WhyChooseUs() {
-  const { trustPillars } = siteConfig;
+  const { trustPillars, whyChooseUs } = siteConfig;
+  const badge = whyChooseUs?.badge ?? "Reliable Manufacturing & Supply Partner";
+  const headline = whyChooseUs?.headline ?? "Why Industrial Procurement Teams Choose Us";
+  const description =
+    whyChooseUs?.description ??
+    "Eliminating supply-chain risk with certified quality standards, state-of-the-art infrastructure, and on-time global logistics.";
 
   return (
     <section className="border-t border-foreground/10 bg-foreground/[0.015] py-20 lg:py-28">
@@ -82,16 +87,15 @@ export function WhyChooseUs() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
             <span className="h-2 w-2 rounded-full bg-secondary" />
-            Reliable Export Partner
+            {badge}
           </div>
 
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Why Global Procurement Teams Choose Us
+            {headline}
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-foreground/70 sm:text-lg">
-            Eliminating supply-chain risk with certified metallurgical consistency,
-            state-of-the-art plant infrastructure, and seaworthy logistics from Western India.
+            {description}
           </p>
         </div>
 

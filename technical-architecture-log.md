@@ -327,4 +327,29 @@ src/
   - `eslint .`: 0 errors, 0 warnings.
   - HTTP `200 OK` on all primary endpoints.
 
+---
+
+## ⚡ Increment 17: Multi-Tenant Client Profile Engine & Spring Boot Strategy Pattern
+
+### 1. The Spring Boot `@Profile` Multi-Tenancy Architecture
+- **Concept**: In enterprise Java Spring Boot applications, multi-tenant white-labeling or client customization is handled via `@Profile("clientA")` or tenant resolution strategies.
+- **Next.js Implementation**:
+  - Built `src/config/profiles/` containing isolated client configurations:
+    - `metalloys.ts`: Preserves the complete MRL profile (Molten copper theme, ISRI scrap & secondary alloys, Mumbai HQ & Saravali yard).
+    - `apexPrecision.ts`: Flagship general outreach showcase (Sapphire electric blue theme, 5-axis CNC machining, AS9100 aerospace & IATF automotive credentials, Zeiss 3D CMM metrology).
+    - `template.ts`: Standard 5-minute starter template for onboarding new client prospects.
+  - `src/lib/siteConfig.ts` functions as a single-line master profile switcher:
+    ```ts
+    export const ACTIVE_PROFILE: ProfileKey = "apex"; // or "metalloys"
+    export const siteConfig: SiteConfig = PROFILES[ACTIVE_PROFILE];
+    ```
+
+### 2. Multi-Catalog Repository Layer (`src/data/offeringsData.ts`)
+- Configured dynamic offering slug resolution supporting both MRL metallurgical products (`copper-alloys`, `brass-ingots`, `zorba-scrap`) and Apex precision engineering components (`cnc-machining`, `precision-castings`, `aerospace-extrusions`, `cmm-metrology`).
+- All dynamic routes (`/products/[slug]`, `/services/[slug]`) compile ahead-of-time with zero 404s.
+
+### 3. Profile-Aware Dynamic Narrative (`src/data/aboutData.ts`)
+- Dynamically resolves corporate milestones, founders, and core values based on the active profile, ensuring `/about` is customized without code duplication.
+
+
 

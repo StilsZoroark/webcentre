@@ -256,6 +256,182 @@ export const offeringsData: Record<string, OfferingDetail> = {
     exportPackaging: "Compressed briquettes, strapped bundles, or steel drum containers.",
     certifications: ["Pre-Shipment Inspection Certificate (PSIC) Approved", "ISO 9001:2015 Protocol"],
   },
+
+  // ===========================================================================
+  // 5. APEX PRECISION TECHNOLOGIES — GENERAL SHOWCASE OFFERINGS
+  // ===========================================================================
+  "cnc-machining": {
+    slug: "cnc-machining",
+    title: "5-Axis High-Precision CNC Milled Components",
+    category: "Precision Machining",
+    badge: "±0.005 mm Micron Tolerance",
+    summary:
+      "Complex 5-axis simultaneous milling of aerospace structural brackets, medical instrument housings, and titanium turbine components with 100% Zeiss 3D CMM metrology verification.",
+    specifications: [
+      { parameter: "Machining Accuracy", value: "±0.005 mm (5 microns)", standard: "ISO 2768-mK" },
+      { parameter: "Surface Roughness", value: "Ra 0.4 μm to Ra 0.2 μm as-machined", standard: "DIN EN ISO 4287" },
+      { parameter: "Work Envelope", value: "Up to 1,000 mm x 800 mm x 600 mm", standard: "DMG MORI 5-Axis" },
+      { parameter: "Batch Traceability", value: "100% Heat-lot traceable with Mill Test Certificates", standard: "EN 10204 Type 3.1" },
+      { parameter: "Inspection Report", value: "AS9102 First Article Inspection (FAI) with CMM reports", standard: "AS9100D" },
+    ],
+    alloyGrades: ["Aluminium 6061-T6 / 7075-T651", "Stainless Steel 316L / 17-4 PH", "Titanium Grade 5 (Ti-6Al-4V)", "Inconel 718"],
+    applications: [
+      "Aerospace Structural Bulkheads & Wing Flap Linkages",
+      "Surgical Robotic End-Effectors & Implant Housings",
+      "Satellite Sensor Gimbal Enclosures",
+      "Automotive Turbocharger & High-Pressure Fuel Rails",
+    ],
+    moq: "50 pieces (Prototype runs from 1 piece available)",
+    leadTime: "Rapid Prototypes: 3–5 days | Production Batches: 2–3 weeks",
+    exportPackaging: "Cleanroom ultrasonically washed, individually pocketed in custom thermoformed trays, VCI barrier sealed.",
+    certifications: ["AS9100D Aerospace", "ISO 9001:2015", "Zeiss 3D CMM Report"],
+  },
+
+  "precision-castings": {
+    slug: "precision-castings",
+    title: "High-Pressure Aluminium & Magnesium Die Castings",
+    category: "Precision Casting",
+    badge: "Zero Porosity Vacuum Die Cast",
+    summary:
+      "Thin-walled structural aluminium and magnesium high-pressure die-castings for automotive EV powertrains, electronic radar housings, and industrial valve bodies.",
+    specifications: [
+      { parameter: "Dimensional Tolerance", value: "CT4 to CT6 precision class", standard: "ISO 8062" },
+      { parameter: "Clamping Force Range", value: "250 Tons to 1,600 Tons automated cold-chamber", standard: "Bühler High-Pressure" },
+      { parameter: "Internal Soundness", value: "Vacuum-assisted injection with real-time X-ray NDT", standard: "ASTM E505 Level 1" },
+      { parameter: "Leak Tightness", value: "100% Pressure-decay tested to 10 bar without leakage", standard: "DIN EN 1779" },
+    ],
+    alloyGrades: ["ADC12 / A383 (Al-Si-Cu)", "A380 (High Fluidity)", "AlSi10Mg (High Strength)", "AZ91D (Magnesium)"],
+    applications: [
+      "Electric Vehicle (EV) Inverter & Battery Module Enclosures",
+      "Automotive Steering Knuckles & Engine Mounts",
+      "Industrial Pneumatic Actuator Bodies",
+      "Outdoor 5G Telecom Heat Sink Enclosures",
+    ],
+    moq: "500 pieces",
+    leadTime: "Tooling & First Samples: 4 weeks | Production: 2 weeks",
+    exportPackaging: "VCI foil lined corrugated export master cartons on Euro-pallets.",
+    certifications: ["IATF 16949:2016", "ISO 9001:2015", "PPAP Level 3"],
+  },
+
+  "aerospace-extrusions": {
+    slug: "aerospace-extrusions",
+    title: "Structural Aluminium Extrusions & Milled Profiles",
+    category: "Extrusions",
+    badge: "EN AW-7075 & 6061-T6",
+    summary:
+      "Custom structural aluminium extrusions with integrated CNC precision cut-to-length, slot milling, and anodized corrosion protection.",
+    specifications: [
+      { parameter: "Profile Dimension", value: "CCD from 15 mm up to 350 mm cross-section", standard: "EN 755-9" },
+      { parameter: "Straightness & Twist", value: "Precision grade under 0.5 mm per meter", standard: "ASTM B221M" },
+      { parameter: "Temper Condition", value: "T6, T6511 stress-relieved artificial aging", standard: "AMS-QQ-A-200" },
+    ],
+    alloyGrades: ["6061-T6 Structural", "6082-T6 High Strength", "7075-T651 Aerospace", "2024-T351 High Fatigue"],
+    applications: ["Aircraft Seat Tracks & Cargo Rails", "Modular Automation Gantry Beams", "Solar Array Framing"],
+    moq: "1,000 kg",
+    leadTime: "Die Tooling: 10 days | Extrusion & CNC: 2 weeks",
+    exportPackaging: "Wooden cases with interleaf protective paper and moisture desiccant bags.",
+    certifications: ["AS9100D", "ISO 9001:2015", "Mil-Spec Verification"],
+  },
+
+  "turned-components": {
+    slug: "turned-components",
+    title: "Swiss CNC Turned Precision Shafts & Valve Stems",
+    category: "Precision Turning",
+    badge: "Ra 0.2 μm Mirror Finish",
+    summary:
+      "High-speed sliding head Swiss-turned micro shafts, precision valve needles, and hydraulic spools produced with sub-micron concentricity.",
+    specifications: [
+      { parameter: "Diameter Tolerance", value: "h6 to h7 (within 0.004 mm)", standard: "ISO 286" },
+      { parameter: "Concentricity & Runout", value: "< 0.003 mm Total Indicator Reading", standard: "ASME Y14.5" },
+      { parameter: "Diameter Range", value: "Ø 1.5 mm to Ø 42 mm Swiss Turning", standard: "Citizen Cincom" },
+    ],
+    alloyGrades: ["SS 303 / 316L Free-Machining", "17-4PH Precipitation Hardened", "Brass CuZn39Pb3", "Titanium Gr 2 / Gr 5"],
+    applications: ["Automotive Common Rail Fuel Injectors", "Medical Syringe Pump Screws", "Aerospace Hydraulic Valves"],
+    moq: "1,000 pieces",
+    leadTime: "Production batches: 10-14 days",
+    exportPackaging: "Compartmentalized anti-static blister packs.",
+    certifications: ["ISO 9001:2015", "IATF 16949"],
+  },
+
+  "rapid-tooling": {
+    slug: "rapid-tooling",
+    title: "Rapid DFM Tooling & Prototype Machining Services",
+    category: "Engineering Services",
+    badge: "72-Hour Rapid Turnaround",
+    summary:
+      "Direct CAD-to-part prototype machining, rapid soft tooling, and DFM manufacturability feedback to compress product launch timelines.",
+    specifications: [
+      { parameter: "Lead Time", value: "Fast-track 72 hours from STEP model approval", standard: "Rapid Service" },
+      { parameter: "Software Pipeline", value: "Siemens NX, Mastercam, HyperMILL 5-Axis", standard: "Direct CAM" },
+      { parameter: "Deliverables", value: "Physical prototypes + DFM engineering report", standard: "Design Verification" },
+    ],
+    alloyGrades: ["All Engineering Aluminium, Stainless, Brass, Acetal / PEEK Polymers"],
+    applications: ["New Product Introduction (NPI)", "Functional Pre-Production Rig Testing", "Customer Pilot Samples"],
+    moq: "1 piece",
+    leadTime: "3 to 5 business days",
+    exportPackaging: "Express courier packaging with foam shock dampening.",
+    certifications: ["ISO 9001:2015 Protocol", "NDT Material Assay"],
+  },
+
+  "cmm-metrology": {
+    slug: "cmm-metrology",
+    title: "Zeiss 3D CMM Metrology & AS9102 FAI Inspection",
+    category: "Quality Services",
+    badge: "Sub-Micron Calibration",
+    summary:
+      "Third-party metrology services, optical scanning, reverse engineering, and complete AS9102 First Article Inspection reports in temperature-controlled labs.",
+    specifications: [
+      { parameter: "Volumetric Accuracy", value: "0.9 μm + L/350 μm in cleanroom lab", standard: "Zeiss PRISMO" },
+      { parameter: "Environment Control", value: "20.0°C ± 0.2°C temperature stabilized", standard: "ISO 1" },
+      { parameter: "Deliverable Format", value: "AS9102 Form 1, 2, 3 + Color Heat Maps", standard: "Aerospace Standard" },
+    ],
+    alloyGrades: ["All solid metals, ceramics, and high-density composites"],
+    applications: ["Aerospace First Article Verification", "Mold & Die Cavity Wear Analysis", "GD&T Dispute Resolution"],
+    moq: "Per component / lot",
+    leadTime: "24-48 hours",
+    exportPackaging: "Digital signed calibration dossiers with NIST/NABL traceability.",
+    certifications: ["NABL Accredited Lab", "AS9100D Compliance"],
+  },
+
+  "surface-treatment": {
+    slug: "surface-treatment",
+    title: "Precision Anodizing, Passivation & Chemical Conversion",
+    category: "Surface Finishing",
+    badge: "Mil-A-8625 Type II & III",
+    summary:
+      "Military-spec hard coat anodizing, electroless nickel plating, titanium anodizing, and RoHS-compliant passivation for harsh environment protection.",
+    specifications: [
+      { parameter: "Hard Anodize Coating", value: "25 μm to 50 μm thickness, 60+ HRC hardness", standard: "MIL-A-8625 Type III" },
+      { parameter: "Salt Spray Resistance", value: "Up to 1,000 hours without white rust", standard: "ASTM B117" },
+      { parameter: "Compliance", value: "100% RoHS & REACH compliant hexavalent-free", standard: "EU Directives" },
+    ],
+    alloyGrades: ["Aluminium 6000 & 7000 Series", "Stainless Steel 300 & 400 Series", "Titanium"],
+    applications: ["Marine Radar Enclosures", "Defense Optical Assemblies", "Hydraulic Cylinder Sleeves"],
+    moq: "Batch processing",
+    leadTime: "3–5 days",
+    exportPackaging: "Individual tissue wrap with desiccant sealed outer packs.",
+    certifications: ["NADCAP Ready Process", "RoHS Compliance"],
+  },
+
+  "cleanroom-assembly": {
+    slug: "cleanroom-assembly",
+    title: "Class 10,000 Cleanroom Mechanical Sub-Assembly",
+    category: "Contract Services",
+    badge: "ISO Class 7 Cleanroom",
+    summary:
+      "Turnkey assembly of multi-part sub-systems, bearing presses, helicoil insertion, laser marking, and vacuum-sealed packaging for particle-sensitive industries.",
+    specifications: [
+      { parameter: "Cleanroom Standard", value: "ISO Class 7 (Fed Std 209E Class 10,000)", standard: "ISO 14644-1" },
+      { parameter: "Torque Control", value: "Calibrated digital screwdrivers with data logging", standard: "ISO 6789" },
+      { parameter: "Identification", value: "High-contrast fiber laser etching of 2D DataMatrix", standard: "MIL-STD-130" },
+    ],
+    alloyGrades: ["Multi-material mechanical assemblies (Metals + Seals + Hardware)"],
+    applications: ["Medical Diagnostic Pump Cartridges", "Optical Beam Steerers", "Semiconductor Wafer Chucks"],
+    moq: "100 units",
+    leadTime: "Coordinated with machining schedule",
+    exportPackaging: "Double-bagged vacuum sealed in static shielding poly bags.",
+    certifications: ["ISO 13485:2016 Compliant", "ESD Safe Environment"],
+  },
 };
 
 /**

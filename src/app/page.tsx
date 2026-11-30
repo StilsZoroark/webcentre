@@ -24,25 +24,38 @@ import { siteConfig } from "@/lib/siteConfig";
 export default function Home() {
   const yearsInBusiness = siteConfig.yearsOfExperience ?? 25;
 
+  const hero = siteConfig.hero ?? {
+    badge: `Est. ${siteConfig.foundedYear} | ${siteConfig.certifications[0]?.name ?? "ISO Certified"}`,
+    headlinePrefix: "Pioneering",
+    headlineHighlight: "Advanced Manufacturing",
+    headlineSuffix: "& Industrial Supply",
+    subheadline: `High-precision engineering and certified manufacturing solutions delivered with ${yearsInBusiness}+ years of unblemished trust.`,
+    primaryCtaText: "Request a Quote",
+    primaryCtaHref: "/quote",
+    secondaryCtaText: "Our Capabilities",
+    secondaryCtaHref: siteConfig.offerings.mode === "services" ? "/services" : "/products",
+    stats: [
+      { target: yearsInBusiness, suffix: "+", label: "Years Heritage" },
+      { target: 50, suffix: "+", label: "Export Markets" },
+      { target: 99, suffix: ".4%", label: "On-Time Dispatch" },
+      { target: 100, suffix: "%", label: "Quality Verified" },
+    ],
+  };
+
+  const heroStats = hero.stats && hero.stats.length > 0 ? hero.stats : [
+    { target: yearsInBusiness, suffix: "+", label: "Years Heritage" },
+    { target: 50, suffix: "+", label: "Export Markets" },
+    { target: 99, suffix: ".4%", label: "On-Time Dispatch" },
+    { target: 100, suffix: "%", label: "Quality Verified" },
+  ];
+
   return (
     <>
       {/* ════════════════════════════════════════════════════════════════════
           HERO SECTION
           ════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#2b0700] pt-20 sm:pt-28 lg:pt-36 pb-28 sm:pb-36 lg:pb-44">
-        {/* 
-          GRADIENT BACKGROUND:
-          bg-gradient-to-br     → gradient goes from top-left to bottom-right
-          from-primary          → starts with primary color
-          via-primary-dark      → passes through darker shade in the middle
-          to-primary            → ends with primary color
-          
-          py-20                 → vertical padding: 5rem (80px) on mobile
-          sm:py-28              → 7rem on tablet
-          lg:py-36              → 9rem on desktop
-        */}
-
-        {/* Dynamic Molten Bloom & Atmospheric Effect */}
+      <section className="relative overflow-hidden bg-[var(--hero-glow-edge)] pt-20 sm:pt-28 lg:pt-36 pb-28 sm:pb-36 lg:pb-44">
+        {/* Dynamic Bloom & Atmospheric Effect */}
         <HeroBackgroundEffect />
 
         <Container className="relative">
@@ -56,49 +69,39 @@ export default function Home() {
               <span className="text-white/40">•</span>
               <span className="inline-flex items-center gap-1.5 text-white/80">
                 <span className="h-2 w-2 rounded-full bg-secondary" />
-                Est. {siteConfig.foundedYear} | ISO 9001:2015
+                {hero.badge ?? `Est. ${siteConfig.foundedYear} | ${siteConfig.certifications[0]?.name ?? "ISO Certified"}`}
               </span>
             </div>
 
             {/* MAIN HEADLINE */}
             <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Pioneering{" "}
-              <span className="text-black">Circular Metallurgy</span>{" "}
-              & Secondary Alloys
+              {hero.headlinePrefix && <>{hero.headlinePrefix}{" "}</>}
+              <span className="text-black">{hero.headlineHighlight}</span>{" "}
+              {hero.headlineSuffix}
             </h1>
 
             {/* SUBHEADLINE */}
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
-              From continuous cast copper wire bars to precision brass, zinc ZAMAK, and ADC12 aluminium ingots — we deliver
-              certified secondary non-ferrous raw materials with {yearsInBusiness}+ years of unblemished trust from Mumbai, India.
+              {hero.subheadline}
             </p>
 
             {/* CTA BUTTONS */}
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button
-                href="/quote"
-                size="lg"
-                className="bg-gradient-to-b from-[#a12a00] via-[#851e00] to-[#611200] text-white border border-white/25 shadow-xl shadow-black/40 hover:from-[#b83300] hover:via-[#992500] hover:to-[#731700] hover:border-white/40 hover:shadow-2xl hover:shadow-black/60 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
-              >
-                Request a Quote
+              <Button href={hero.primaryCtaHref ?? "/quote"} variant="hero-primary" size="lg">
+                {hero.primaryCtaText ?? "Request a Quote"}
               </Button>
               <Button
-                href="/services"
+                href={hero.secondaryCtaHref ?? (siteConfig.offerings.mode === "services" ? "/services" : "/products")}
+                variant="hero-secondary"
                 size="lg"
-                className="bg-gradient-to-b from-[#7a1c00]/95 via-[#5c1200]/95 to-[#420a00]/95 text-white border border-white/20 shadow-xl shadow-black/35 hover:from-[#942400] hover:via-[#731700] hover:to-[#540e00] hover:border-white/35 hover:shadow-2xl hover:shadow-black/55 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98] active:shadow-md transition-all duration-150"
               >
-                Our Capabilities
+                {hero.secondaryCtaText ?? "Our Capabilities"}
               </Button>
             </div>
 
-            {/* TRUST STATS — Numbers that build credibility */}
+            {/* TRUST STATS — Dynamic Metrics Engine */}
             <div className="mx-auto mt-16 grid max-w-xl grid-cols-2 gap-8 sm:grid-cols-4">
-              {[
-                { target: yearsInBusiness, suffix: "+", label: "Years Heritage" },
-                { target: 30000, suffix: " MT", label: "Annual Output" },
-                { target: 50000, suffix: "+", label: "Sq.Ft Yard Area" },
-                { target: 55, suffix: " km", label: "To JNPT Port" },
-              ].map((stat) => (
+              {heroStats.map((stat) => (
                 <div key={stat.label} className="text-center">
                   <div className="text-2xl font-bold text-white sm:text-3xl tabular-nums tracking-tight">
                     <AnimatedCounter

@@ -57,9 +57,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const activeTheme = siteConfig.theme ?? "molten";
+
   return (
     <html
       lang="en"
+      data-theme={activeTheme}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       {/* 

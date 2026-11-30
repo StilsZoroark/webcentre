@@ -55,9 +55,14 @@ export function Header() {
                 priority
               />
             ) : (
-              <span className="text-xl font-bold tracking-tight text-white lg:text-2xl">
-                {siteConfig.companyShortName}
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary font-mono text-base font-black text-white shadow-md shadow-primary/30">
+                  {siteConfig.companyShortName.charAt(0)}
+                </span>
+                <span className="text-xl font-bold tracking-tight text-white lg:text-2xl">
+                  {siteConfig.companyShortName}
+                </span>
+              </div>
             )}
           </Link>
 

@@ -9,10 +9,41 @@
 // yell at you (like Java) if you misspell a field or forget a required one.
 // =============================================================================
 
+/** Visual branding theme presets */
+export type ThemePreset = "molten" | "sapphire" | "emerald" | "obsidian";
+
 /** A single navigation link */
 export type NavItem = {
   label: string;
   href: string;
+};
+
+/** An animated metric for the hero credibility bar */
+export type StatItem = {
+  target: number;
+  suffix: string;
+  label: string;
+};
+
+/** Optional custom hero copy configuration */
+export type HeroConfig = {
+  badge?: string;                // e.g. "Est. 1987 | ISO 9001:2015"
+  headlinePrefix?: string;       // e.g. "Pioneering"
+  headlineHighlight: string;     // e.g. "Circular Metallurgy" or "5-Axis Precision CNC"
+  headlineSuffix?: string;       // e.g. "& Secondary Alloys"
+  subheadline: string;           // Summary paragraph
+  primaryCtaText?: string;       // Defaults to "Request a Quote"
+  primaryCtaHref?: string;       // Defaults to "/quote"
+  secondaryCtaText?: string;     // Defaults to "Our Capabilities"
+  secondaryCtaHref?: string;     // Defaults to "/services" or "/products"
+  stats?: StatItem[];            // 4 trust stats shown below CTAs
+};
+
+/** Optional custom Why Choose Us section copy */
+export type WhyChooseUsConfig = {
+  badge?: string;
+  headline?: string;
+  description?: string;
 };
 
 /** A group of nav links with an optional dropdown */
@@ -94,6 +125,7 @@ export type SiteConfig = {
   // --- IDENTITY ---
   companyName: string;
   companyShortName: string; // For mobile / logo text
+  theme?: ThemePreset; // Visual color theme preset ("molten" | "sapphire" | "emerald" | "obsidian")
   logoUrl?: string; // Path to brand logo image
   tagline: string;
   description: string; // Used in SEO meta description
@@ -116,6 +148,10 @@ export type SiteConfig = {
   // --- TRUST ---
   certifications: Certification[];
   trustPillars: TrustPillar[];
+
+  // --- SECTION COPY OVERRIDES (For Rapid Client Rebranding) ---
+  hero?: HeroConfig;
+  whyChooseUs?: WhyChooseUsConfig;
 
   // --- BUSINESS-SPECIFIC ---
   iecCode?: string; // Import Export Code (India-specific)
