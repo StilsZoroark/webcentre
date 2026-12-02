@@ -265,6 +265,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "5-Axis High-Precision CNC Milled Components",
     category: "Precision Machining",
     badge: "±0.005 mm Micron Tolerance",
+    imageUrl: "/images/products/cnc-machining.jpg",
     summary:
       "Complex 5-axis simultaneous milling of aerospace structural brackets, medical instrument housings, and titanium turbine components with 100% Zeiss 3D CMM metrology verification.",
     specifications: [
@@ -292,6 +293,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "High-Pressure Aluminium & Magnesium Die Castings",
     category: "Precision Casting",
     badge: "Zero Porosity Vacuum Die Cast",
+    imageUrl: "/images/products/precision-castings.jpg",
     summary:
       "Thin-walled structural aluminium and magnesium high-pressure die-castings for automotive EV powertrains, electronic radar housings, and industrial valve bodies.",
     specifications: [
@@ -318,6 +320,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "Structural Aluminium Extrusions & Milled Profiles",
     category: "Extrusions",
     badge: "EN AW-7075 & 6061-T6",
+    imageUrl: "/images/products/aerospace-extrusions.jpg",
     summary:
       "Custom structural aluminium extrusions with integrated CNC precision cut-to-length, slot milling, and anodized corrosion protection.",
     specifications: [
@@ -338,6 +341,7 @@ export const offeringsData: Record<string, OfferingDetail> = {
     title: "Swiss CNC Turned Precision Shafts & Valve Stems",
     category: "Precision Turning",
     badge: "Ra 0.2 μm Mirror Finish",
+    imageUrl: "/images/products/turned-components.jpg",
     summary:
       "High-speed sliding head Swiss-turned micro shafts, precision valve needles, and hydraulic spools produced with sub-micron concentricity.",
     specifications: [

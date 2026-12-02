@@ -95,7 +95,8 @@ export const metalloysProfile: SiteConfig = {
 
   // --- CONTACT ---
   contact: {
-    phone: ["+91 (22) 4260-8787", "+91 (22) 2687-2152"],
+    // Original values: ["+91 (22) 4260-8787", "+91 (22) 2687-2152"]
+    phone: ["(XXXXX)", "(XXXXX)"],
     email: ["info@metalloysrecycling.com", "exports@metalloysrecycling.com"],
     address: {
       street: "12-12A, Niraj Industrial Estate, Paper Box Road, Off Mahakali Caves Road",
@@ -104,7 +105,9 @@ export const metalloysProfile: SiteConfig = {
       pincode: "400093",
       country: "India",
     },
-    whatsapp: "+919820042608",
+    // Original value: "+919820042608"
+    // Put your WhatsApp number below (country code + digits, e.g. "9198XXXXXXXX")
+    whatsapp: "(XXXXX)",
   },
 
   socialLinks: [

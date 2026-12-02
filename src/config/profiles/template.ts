@@ -50,7 +50,8 @@ export const clientTemplateProfile: SiteConfig = {
 
   // --- 4. CONTACT ---
   contact: {
-    phone: ["+91 (22) 5555-0100"],
+    // Original example: ["+91 (22) 5555-0100"]
+    phone: ["(XXXXX)"],
     email: ["info@acme-industrial.example.com"],
     address: {
       street: "Plot 100, Industrial Area Phase I",
@@ -59,6 +60,8 @@ export const clientTemplateProfile: SiteConfig = {
       pincode: "400001",
       country: "India",
     },
+    // Optional: country code + digits (e.g. "9198XXXXXXXX")
+    // whatsapp: "(XXXXX)",
   },
 
   socialLinks: [],

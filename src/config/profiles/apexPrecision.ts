@@ -37,21 +37,25 @@ export const apexPrecisionProfile: SiteConfig = {
           title: "5-Axis CNC Milled Components",
           slug: "cnc-machining",
           description: "Complex structural aviation brackets, manifold blocks, and titanium impeller housings",
+          imageUrl: "/images/products/cnc-machining.jpg",
         },
         {
           title: "High-Pressure Die Castings",
           slug: "precision-castings",
           description: "High-integrity ADC12, A380, and magnesium die-castings with zero porosity",
+          imageUrl: "/images/products/precision-castings.jpg",
         },
         {
           title: "Structural Aluminium Extrusions",
           slug: "aerospace-extrusions",
           description: "6061-T6 and 7075 aircraft-grade custom extruded profiles with CNC post-machining",
+          imageUrl: "/images/products/aerospace-extrusions.jpg",
         },
         {
           title: "Precision Turned Shafts & Spindles",
           slug: "turned-components",
           description: "Swiss-machined stainless steel and bronze spindles with Ra 0.2 surface finish",
+          imageUrl: "/images/products/turned-components.jpg",
         },
       ],
     },
@@ -90,7 +94,8 @@ export const apexPrecisionProfile: SiteConfig = {
 
   // --- CONTACT ---
   contact: {
-    phone: ["+91 (22) 6890-4100", "+91 (22) 6890-4101"],
+    // Original values: ["+91 (22) 6890-4100", "+91 (22) 6890-4101"]
+    phone: ["(XXXXX)", "(XXXXX)"],
     email: ["commercial@apexprecision.example.com", "export@apexprecision.example.com"],
     address: {
       street: "Plot C-14, Trans-Thane Industrial Corridor, TTC MIDC",
@@ -99,7 +104,9 @@ export const apexPrecisionProfile: SiteConfig = {
       pincode: "400705",
       country: "India",
     },
-    whatsapp: "+919820011223",
+    // Original value: "+919820011223"
+    // Put your WhatsApp number below (country code + digits, e.g. "9198XXXXXXXX")
+    whatsapp: "919370125466",
   },
 
   socialLinks: [
